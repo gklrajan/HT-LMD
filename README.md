@@ -5,6 +5,7 @@
 
 This repository contains all hardware and scripts for building and operating HT-LMD — a 3×3 behavioral platform designed for automated aversive conditioning in small animal models. The system is optimized for parallel delivery of visual stimuli (CS) and precise electric shocks (US), enabling studies in learning, memory, and pharmacological interventions.
 
+
 ---
 
 ## Overview
@@ -17,6 +18,7 @@ HT-LMD integrates:
 - A suite of MATLAB scripts for protocol control, trajectory tracking, cleaning, parameter extraction, and statistical evaluation
 
 This platform is built for scalability, reproducibility, and compatibility with general-purpose overhead cameras and IR backlighting setups.
+
 
 ---
 
@@ -38,6 +40,7 @@ The vertical dividers made using black acrylic is designed as a comb to directly
   <img src="imgs/vertComb1.png" alt="HT-LMD arena dividers" width="300"/>
 </p
 
+
 ---
 
 ## Circuit Description
@@ -52,6 +55,7 @@ The core of the shock system is an Arduino Uno that controls a TIP120 NPN Darlin
   <img src="imgs/whole-setup.png" alt="HT-LMD Shock Circuit" width="600"/>
 </p>
 (simulated on AUTODESK Tinkercad)
+
 
 ---
 
@@ -112,6 +116,7 @@ In HT-LMD, this is mitigated by design: the three parallel water-filled channels
 
 **For more electrically sensitive models**, or where OFF-state electric silence is critical, you may optionally add an additional external pull-down resistor (e.g., 470–1000 Ω) in parallel across the shock electrodes to further reduce any residual voltage to zero. This passive suppression mechanism is often sufficient and avoids the need for mechanical relays or complex switching systems which are of course also an option if needed.
 
+
 ---
 
 ## Experimental Setup
@@ -120,6 +125,7 @@ Each of the 3 rows in the 3×3 arena is connected to a shared shock rail system.
 
 - **Row-based shock**: All 3 rows receive the US simultaneously
 - **Shock duration**: 100 ms, precisely triggered by the MATLAB control script
+
 
 ---
 
@@ -138,6 +144,7 @@ Pin assignments:
 | D07  | Shock trigger (connected to TIP120 base via 240 Ω) |
 
 All state transitions are coordinated through `A01_fullProtocol_classicalCond.m`.
+
 
 ---
 
@@ -242,6 +249,7 @@ These files contain:
 - All computed metrics
 - Ready for downstream statistical or machine learning analyses.
 
+
 ---
 
 ## Biological Relevance
@@ -298,6 +306,7 @@ Because of the modular arena structure and the open-source tracking pipeline, HT
 
 These use cases highlight the **flexibility and biological breadth** of the HT-LMD platform — from individual learning to collective dynamics — empowering researchers to explore cognition, pharmacology, and ethology in aquatic model organisms with scalable precision.
 
+
 ---
 
 ## Protocol Notes
@@ -308,6 +317,7 @@ These use cases highlight the **flexibility and biological breadth** of the HT-L
 - The CS and US timing is synchronized through MATLAB
 - LEDs provide visible feedback on stimulus delivery, enabling plug-and-play deployment with standard top-down video cameras
 
+
 ---
 
 ## Safety and Calibration
@@ -316,6 +326,7 @@ These use cases highlight the **flexibility and biological breadth** of the HT-L
 - No current flows through the animal body; current passes around the body through conductive water
 - Ensure proper grounding of Arduino, 12 V supply, and electrode rails
 - Do not leave power applied when electrodes are dry or disconnected
+
 
 ---
 ## DISCLAIMER
@@ -333,17 +344,27 @@ These use cases highlight the **flexibility and biological breadth** of the HT-L
 >
 > The authors of this repository assume **no responsibility** for unauthorized or unethical use of the tools and protocols provided herein. Users are solely responsible for ensuring that all experimental work complies with the ethical standards of their home institution and jurisdiction.
 
+
 ---
 
 ## Author
 
 Developed by Gokul Rajan. Orger Lab, Champalimaud Foundation.
 
+
+---
+
+## Citation
+
+Rajan, G. (2025). HT-LMD: High-Throughput Learning, Memory, and Drug-Testing Platform for Small Aquatic Models (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.17162479
+
+
 ---
 
 ## Acknowledgement
 
 This was developed at the Champalimaud Foundation (CF) in the Vision to Action Laboratory of Michael B. Orger.
+
 
 ---
 
