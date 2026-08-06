@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17162479.svg)](https://doi.org/10.5281/zenodo.17162479)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.17162479-0A7BBB?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.17162479)
 
 # HT-LMD: High-Throughput Learning, Memory, and Drug-Testing Platform for Small Aquatic Models
 
