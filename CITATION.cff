@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "HT-LMD: High-Throughput Learning, Memory, and Drug-Testing Platform for Small Aquatic Models"
+type: software
+authors:
+  - family-names: Rajan
+    given-names: Gokul
+version: 1.0.0
+doi: 10.5281/zenodo.17162479
+repository-code: "https://github.com/gklrajan/HT-LMD"
+url: "https://doi.org/10.5281/zenodo.17162479"
+license: GPL-3.0-only
+keywords:
+  - learning and memory
+  - behavioral neuroscience
+  - aquatic models
+  - classical conditioning
+  - MATLAB
+  - open-source hardware
