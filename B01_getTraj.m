@@ -191,10 +191,14 @@ for i = 1:9
 
     % Create a binary mask that is the same size as the image
     mask = false(size(medImage));
+    [imgH, imgW] = size(medImage);
 
-    % Set the pixels inside the rectangle to 1
-    mask(round(roiPosition(2)):(round(roiPosition(2))+round(roiPosition(4))), ...
-         round(roiPosition(1)):(round(roiPosition(1))+round(roiPosition(3)))) = true;
+    % Clamp ROI bounds to image dimensions before setting pixels
+    r1 = max(1, min(imgH, round(roiPosition(2))));
+    r2 = max(1, min(imgH, round(roiPosition(2)) + round(roiPosition(4))));
+    c1 = max(1, min(imgW, round(roiPosition(1))));
+    c2 = max(1, min(imgW, round(roiPosition(1)) + round(roiPosition(3))));
+    mask(r1:r2, c1:c2) = true;
     
     % Save the mask in the arena structure
     arena(i).roi = mask;
@@ -287,18 +291,24 @@ disp('checkpoint 2'); %uiwait();
 
     %% mirror the coords for the time period when the stimulus was flipped
 for whichArena=1:size(arena,2)
-    flip_start1 = cs2_start_idx(1); % The stimulus was flipped
-    flip_end1 = flip_start1+addStim; % The stimulus flipped period %addStim
-
-    % Flip the x-coordinates during the times when the stimulus was flipped
     flipped_data = arena(whichArena).Xtmp(:);
-    flipped_data(flip_start1:flip_end1) = 2*arena(whichArena).center(1) - flipped_data(flip_start1:flip_end1);
+    nFrames = length(flipped_data);
 
-      if length(cs2_start_idx)>1
-    flip_start2 = cs2_start_idx(2); % The stimulus was flipped again at 900 seconds
-    flip_end2 = flip_start2+addStim; % The stimulus was flipped back at 1200 seconds
-    flipped_data(flip_start2:flip_end2) = 2*arena(whichArena).center(1) - flipped_data(flip_start2:flip_end2);
-      end
+    if ~isempty(cs2_start_idx)
+        flip_start1 = max(1, cs2_start_idx(1)); % The stimulus was flipped
+        flip_end1 = min(nFrames, flip_start1 + addStim); % The stimulus flipped period
+        if flip_start1 <= flip_end1
+            flipped_data(flip_start1:flip_end1) = 2*arena(whichArena).center(1) - flipped_data(flip_start1:flip_end1);
+        end
+    end
+
+    if length(cs2_start_idx) > 1
+        flip_start2 = max(1, cs2_start_idx(2)); % The stimulus was flipped again at 900 seconds
+        flip_end2 = min(nFrames, flip_start2 + addStim); % The stimulus was flipped back at 1200 seconds
+        if flip_start2 <= flip_end2
+            flipped_data(flip_start2:flip_end2) = 2*arena(whichArena).center(1) - flipped_data(flip_start2:flip_end2);
+        end
+    end
 
     arena(whichArena).X = flipped_data;
     arena(whichArena).Y= arena(whichArena).Ytmp(:);
@@ -307,7 +317,7 @@ end
 
 %%
 toc; % time for processing one video
-save(strcat(myDir,fileName,'.mat'),'cs1_start_idx','cs2_start_idx', 'arena','-v7.3');
+save(fullfile(myDir, [fileName '.mat']), 'cs1_start_idx', 'cs2_start_idx', 'arena', '-v7.3');
 clearvars -except addStim myDir myFiles xc yc filePattern rootDir ff
 
 end

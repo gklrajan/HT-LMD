@@ -57,14 +57,14 @@ fprintf('p-value for comparison between t1 d3 post and c1 d3 post: %.4f\n', p_d3
 
 % Prepare data for plotting
 mean_t1_post = [nanmean(performance_t1_d1_post), nanmean(performance_t1_d2_post), nanmean(performance_t1_d3_post)];
-sem_t1_post = [nanstd(performance_t1_d1_post) / sqrt(length(performance_t1_d1_post)), ...
-               nanstd(performance_t1_d2_post) / sqrt(length(performance_t1_d2_post)), ...
-               nanstd(performance_t1_d3_post) / sqrt(length(performance_t1_d3_post))];
+sem_t1_post = [nanstd(performance_t1_d1_post) / sqrt(sum(~isnan(performance_t1_d1_post))), ...
+               nanstd(performance_t1_d2_post) / sqrt(sum(~isnan(performance_t1_d2_post))), ...
+               nanstd(performance_t1_d3_post) / sqrt(sum(~isnan(performance_t1_d3_post)))];
 
 mean_c1_post = [nanmean(performance_c1_d1_post), nanmean(performance_c1_d2_post), nanmean(performance_c1_d3_post)];
-sem_c1_post = [nanstd(performance_c1_d1_post) / sqrt(length(performance_c1_d1_post)), ...
-               nanstd(performance_c1_d2_post) / sqrt(length(performance_c1_d2_post)), ...
-               nanstd(performance_c1_d3_post) / sqrt(length(performance_c1_d3_post))];
+sem_c1_post = [nanstd(performance_c1_d1_post) / sqrt(sum(~isnan(performance_c1_d1_post))), ...
+               nanstd(performance_c1_d2_post) / sqrt(sum(~isnan(performance_c1_d2_post))), ...
+               nanstd(performance_c1_d3_post) / sqrt(sum(~isnan(performance_c1_d3_post)))];
 
 % Plot the data
 figure;
@@ -90,11 +90,11 @@ scatter(3 * ones(size(performance_c1_d3_post)) + randn(size(performance_c1_d3_po
     performance_c1_d3_post, 'filled', 'MarkerFaceColor', [0 0 1], 'MarkerFaceAlpha', 0.6, 'SizeData', 70);
 
 % Error bars for mean and SEM for test group (t1)
-errorbar(1:3, mean_t1_post, sem_t1_post, '-o', 'LineWidth', 2, 'MarkerSize', 10, ...
+h_t1 = errorbar(1:3, mean_t1_post, sem_t1_post, '-o', 'LineWidth', 2, 'MarkerSize', 10, ...
     'MarkerEdgeColor', 'none', 'MarkerFaceColor', [1 0.5 0], 'Color', [1 0.5 0]);
 
 % Error bars for mean and SEM for control group (c1)
-errorbar(1:3, mean_c1_post, sem_c1_post, '-o', 'LineWidth', 2, 'MarkerSize', 10, ...
+h_c1 = errorbar(1:3, mean_c1_post, sem_c1_post, '-o', 'LineWidth', 2, 'MarkerSize', 10, ...
     'MarkerEdgeColor', 'none', 'MarkerFaceColor', [0 0 1], 'Color', [0 0 1]);
 
 % Set x-axis labels and title
@@ -103,8 +103,8 @@ xlabel('Day', 'FontSize', 14, 'FontWeight', 'bold');
 ylabel('Performance Index', 'FontSize', 14, 'FontWeight', 'bold');
 title('Performance Comparison of Test (t1) vs Control (c1) Across Days (Post)', 'FontSize', 16, 'FontWeight', 'bold');
 
-% Add legend
-legend({'Test Group (t1)', 'Control Group (c1)'}, 'Location', 'northwest');
+% Add legend bound to the group summary curves
+legend([h_t1, h_c1], {'Test Group (t1)', 'Control Group (c1)'}, 'Location', 'northwest');
 
 % Display p-values on the plot
 text(1.5, max([mean_t1_post, mean_c1_post]) + 0.05, sprintf('d1 post p = %.4f', p_d1_post), 'FontSize', 12, 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
