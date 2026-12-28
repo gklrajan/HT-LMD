@@ -66,7 +66,7 @@
                     end
             
                     % Check for day (d1, d2, d3, etc.)
-                    if startsWith(keyword, 'd') && isstrprop(keyword(2), 'digit')
+                    if strlength(keyword) >= 2 && startsWith(keyword, 'd') && isstrprop(keyword(2), 'digit')
                         day = keyword;
                     end
                   end
@@ -109,7 +109,7 @@
 %% Helper function to process data for each arena (stub function)
 function arenaData = processArenaData(arena, camscale_px_per_mm, data_rate_hz, window_speed, bin_size_pos, bin_size_other,cs1_start_idx)
     
-    bin_data = @(data, bin_size) arrayfun(@(k) mean(data(max(1, k-bin_size+1):min(end, k))), bin_size:bin_size:length(data));
+    bin_data = @(data, bin_size) arrayfun(@(k) mean(data(max(1, k-bin_size+1):min(end, k)), 'omitnan'), bin_size:bin_size:length(data));
     
     required_length = cs1_start_idx + 600;
 
@@ -135,9 +135,11 @@ function arenaData = processArenaData(arena, camscale_px_per_mm, data_rate_hz, w
         end
     end
     
-    % Convert and normalize coordinates
-    X_mm = arena.X(cs1_start_idx:(cs1_start_idx+600))/ camscale_px_per_mm;
-    Y_mm = arena.Y(cs1_start_idx:(cs1_start_idx+600))/ camscale_px_per_mm;
+    % Convert and normalize coordinates (enforce column vectors for consistent concatenation)
+    X_mm = arena.X(cs1_start_idx:(cs1_start_idx+600));
+    Y_mm = arena.Y(cs1_start_idx:(cs1_start_idx+600));
+    X_mm = X_mm(:) / camscale_px_per_mm;
+    Y_mm = Y_mm(:) / camscale_px_per_mm;
 
     X_normalized = (X_mm - min(X_mm)) / (max(X_mm) - min(X_mm));
     Y_normalized = (Y_mm - min(Y_mm)) / (max(Y_mm) - min(Y_mm));
@@ -156,8 +158,9 @@ function arenaData = processArenaData(arena, camscale_px_per_mm, data_rate_hz, w
     midpoint_crossings = [0; diff(X_mm > midpoint_mm) ~= 0];
     midpoint_crossings_freq = movmean(midpoint_crossings, window_speed) * data_rate_hz * 60;
 
-    % Performance index calculation
-    performance_index = 2 * (X_mm > midpoint_mm) - 1;
+    % Performance index calculation (preserve NaNs instead of mapping them to -1)
+    performance_index = 2 * double(X_mm > midpoint_mm) - 1;
+    performance_index(isnan(X_mm)) = NaN;
 
     % Binning data using anonymous function defined outside
     X_normalized_binned = bin_data(X_normalized, bin_size_pos);
